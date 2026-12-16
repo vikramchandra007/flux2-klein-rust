@@ -1,0 +1,22 @@
+[package]
+name = "shenzhen_stills"
+version = "0.1.0"
+edition = "2021"
+description = "Photoreal stills for the Shenzhen live wallpaper: FLUX.2 [klein] 4B written from scratch in Rust + CUDA kernels (no Python, no PyTorch, no crates)"
+license = "Apache-2.0"
+
+# No dependencies on purpose: the engine talks to the NVIDIA driver (nvcuda.dll) directly.
+
+[[bin]]
+name = "stills"
+path = "src/main.rs"
+
+[[bin]]
+name = "ptxgen"
+path = "src/bin/ptxgen.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false

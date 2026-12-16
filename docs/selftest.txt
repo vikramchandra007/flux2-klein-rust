@@ -1,0 +1,35 @@
+GPU: NVIDIA GeForce RTX 5070 Ti (compute 12.0, 70 SMs), driver CUDA 13.4, 15.8 of 17.1 GB free, kernels ready in 147 ms
+matrix multiply:
+  gemm 1x3072x3072 lda+0 mode 0                error   3.58e-6  (limit 2e-5)  ok
+  gemm 200x300x96 lda+8 mode 0 bias            error   1.46e-7  (limit 2e-5)  ok
+  gemm 200x300x96 lda+0 mode 1 bias            error   3.00e-3  (limit 5e-3)  ok
+  gemm 333x517x256 lda+0 mode 2 gate           error   3.44e-7  (limit 2e-5)  ok
+  gemm 130x130x64 lda+0 mode 3 bias            error   2.59e-3  (limit 5e-3)  ok
+  gemm 513x1000x4608 lda+0 mode 1              error   1.75e-3  (limit 5e-3)  ok
+  gemm 3x5x32 lda+0 mode 0 bias                error   4.18e-8  (limit 2e-5)  ok
+convolution:
+  conv3x3 17x13 32->40 s1 p1                   error   2.71e-3  (limit 5e-3)  ok
+  conv3x3 9x11 64->130 s1 p1 +res              error   2.59e-3  (limit 5e-3)  ok
+  conv3x3 16x14 32->32 s2 p0                   error   2.13e-3  (limit 5e-3)  ok
+  conv3x3 7x6 32->48 s1 p1 up2                 error   3.33e-3  (limit 5e-3)  ok
+attention:
+  flash attention h2 kv2 L64 valid 64          error   2.45e-3  (limit 1e-2)  ok
+  flash attention h4 kv2 L300 valid 300        error   2.48e-3  (limit 1e-2)  ok
+  flash attention h4 kv1 L300 causal valid 300 error   1.98e-3  (limit 1e-2)  ok
+  flash attention h4 kv2 L200 causal valid 150 error   2.88e-3  (limit 1e-2)  ok
+  flash attention h2 kv2 L1000 valid 1000      error   2.20e-3  (limit 1e-2)  ok
+rows:
+  layernorm + modulation                       error   2.43e-3  (limit 5e-3)  ok
+  layernorm                                    error   1.84e-3  (limit 5e-3)  ok
+  rmsnorm (Qwen3 rounding)                     error    0.00e0  (limit 8e-3)  ok
+  softmax rows                                 error   2.28e-3  (limit 5e-3)  ok
+  q/k norm + rope (FLUX pairs, rounding bits 0) error   2.19e-3  (limit 8e-3)  ok
+  q/k norm + rope (FLUX pairs, rounding bits 1) error   2.16e-3  (limit 8e-3)  ok
+  q/k norm + rope (Qwen halves, rounding bits 3) error   1.26e-4  (limit 8e-3)  ok
+  swiglu                                       error   2.82e-3  (limit 8e-3)  ok
+  transpose (exact)                            error    0.00e0  (limit 0e0)  ok
+  group norm                                   error   3.11e-3  (limit 6e-3)  ok
+  group norm + silu                            error   3.01e-3  (limit 6e-3)  ok
+  8-bit weights round trip (error / block max) error   7.30e-3  (limit 8e-3)  ok
+all kernel checks passed
+selftest took 0.9 s

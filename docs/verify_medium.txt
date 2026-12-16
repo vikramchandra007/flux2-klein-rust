@@ -1,0 +1,48 @@
+GPU: NVIDIA GeForce RTX 5070 Ti (compute 12.0, 70 SMs), driver CUDA 13.4, 15.8 of 17.1 GB free, kernels ready in 88 ms
+  image model: 1 double + 1 single blocks, 512 text + 2688 image tokens
+   16-bit weights:
+    part               ours~exact  torch~exact   ours~torch
+    temb                  3.46e-3      3.46e-3      2.00e-7  ok
+    double0_txt           1.89e-3      3.30e-3      3.34e-3  ok
+    double0_img           1.88e-3      3.07e-3      2.53e-3  ok
+    single0               2.03e-3      3.66e-3      3.27e-3  ok
+    out                   3.30e-3      5.55e-3      5.62e-3  ok
+   16-bit weights, q/k norm rounded once:
+    out                   3.31e-3      5.55e-3      5.62e-3  info
+   8-bit weights:
+    out                   9.32e-3      5.55e-3      1.08e-2  info
+  => image model matches the official code
+
+  text encoder: 512 tokens (37 prompt + 475 padding), outputs after layers [1, 2, 3]
+   16-bit weights:
+    part               ours~exact  torch~exact   ours~torch
+    h1                    1.01e-2      1.10e-2      7.04e-3  ok
+    h2                    1.21e-2      1.34e-2      9.81e-3  ok
+    h3                    1.28e-2      1.45e-2      1.11e-2  ok
+    embeds                1.22e-2      1.37e-2      1.02e-2  ok
+   8-bit weights:
+    embeds                2.57e-2      1.37e-2      2.66e-2  info
+  => text encoder matches the official code
+
+  image decoder: latents 32x48x32 -> picture; encoder: picture 384x256 -> latents
+    part               ours~exact  torch~exact   ours~torch
+    dec_mid               4.32e-3      5.86e-3      7.13e-3  ok
+    dec_up0               6.05e-3      8.07e-3      9.93e-3  ok
+    dec_up1               7.30e-3      9.65e-3      1.19e-2  ok
+    dec_up2               8.44e-3      1.11e-2      1.38e-2  ok
+    dec_up3               9.44e-3      1.22e-2      1.53e-2  ok
+    dec_out               1.01e-2      1.32e-2      1.65e-2  ok
+    enc_down0             4.66e-3      6.83e-3      8.26e-3  ok
+    enc_down1             6.15e-3      8.81e-3      1.07e-2  ok
+    enc_down2             7.37e-3      1.04e-2      1.27e-2  ok
+    enc_down3             8.05e-3      1.12e-2      1.38e-2  ok
+    enc_mid               8.49e-3      1.16e-2      1.43e-2  ok
+    enc_mean              9.62e-3      1.30e-2      1.60e-2  ok
+    pack             0 of 49152 values differ from the pipeline  ok (identical)
+    unpack           0 of 49152 values differ from the pipeline  ok (identical)
+  => image decoder matches the official code
+
+  tokenizer: 18 test texts; pieces identical for 18, token ids identical for 18
+  => tokenizer matches Hugging Face tokenizers
+
+verify-tiny took 8.3 s: ALL MATCH

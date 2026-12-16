@@ -1,0 +1,60 @@
+stills bench on an NVIDIA GeForce RTX 5070 Ti (70 SMs, driver CUDA 13.4), Windows 11, 2026-12-16.
+The GPU also drives the desktop, so other programs share it and single runs vary. The README table
+shows the best run and the median of the six later runs below.
+
+== best run ==
+GPU: NVIDIA GeForce RTX 5070 Ti (compute 12.0, 70 SMs), driver CUDA 13.4, 15.8 of 17.1 GB free, kernels ready in 80 ms
+  gemm  8672x 9216x 3072 qkv / ff-in           5.40 ms    90.9 TFLOPS
+  gemm  8672x27648x 3072 single-block in      16.19 ms    91.0 TFLOPS
+  gemm  8672x 3072x12288 single-block out      7.39 ms    88.6 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.59 ms    86.4 TFLOPS
+  flash attention 24 heads x 8672 tokens     10.76 ms    85.9 TFLOPS
+  conv3x3 1920x1088 128->128              7.20 ms    85.5 TFLOPS
+
+== run 1 ==
+  gemm  8672x 9216x 3072 qkv / ff-in           6.39 ms    76.9 TFLOPS
+  gemm  8672x27648x 3072 single-block in      18.92 ms    77.9 TFLOPS
+  gemm  8672x 3072x12288 single-block out      8.77 ms    74.7 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.71 ms    71.5 TFLOPS
+  flash attention 24 heads x 8672 tokens     12.42 ms    74.4 TFLOPS
+  conv3x3 1920x1088 128->128              8.57 ms    71.9 TFLOPS
+
+== run 2 ==
+  gemm  8672x 9216x 3072 qkv / ff-in           6.34 ms    77.4 TFLOPS
+  gemm  8672x27648x 3072 single-block in      18.79 ms    78.4 TFLOPS
+  gemm  8672x 3072x12288 single-block out      8.62 ms    76.0 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.73 ms    69.7 TFLOPS
+  flash attention 24 heads x 8672 tokens     12.43 ms    74.3 TFLOPS
+  conv3x3 1920x1088 128->128              8.38 ms    73.5 TFLOPS
+
+== run 3 ==
+  gemm  8672x 9216x 3072 qkv / ff-in           6.39 ms    76.9 TFLOPS
+  gemm  8672x27648x 3072 single-block in      18.93 ms    77.8 TFLOPS
+  gemm  8672x 3072x12288 single-block out      8.73 ms    75.0 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.70 ms    72.6 TFLOPS
+  flash attention 24 heads x 8672 tokens     12.57 ms    73.5 TFLOPS
+  conv3x3 1920x1088 128->128              8.75 ms    70.4 TFLOPS
+
+== run 4 ==
+  gemm  8672x 9216x 3072 qkv / ff-in           6.42 ms    76.5 TFLOPS
+  gemm  8672x27648x 3072 single-block in      18.84 ms    78.2 TFLOPS
+  gemm  8672x 3072x12288 single-block out      8.61 ms    76.1 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.70 ms    73.1 TFLOPS
+  flash attention 24 heads x 8672 tokens     12.25 ms    75.4 TFLOPS
+  conv3x3 1920x1088 128->128              8.35 ms    73.8 TFLOPS
+
+== run 5 ==
+  gemm  8672x 9216x 3072 qkv / ff-in           6.27 ms    78.3 TFLOPS
+  gemm  8672x27648x 3072 single-block in      19.18 ms    76.8 TFLOPS
+  gemm  8672x 3072x12288 single-block out      8.09 ms    80.9 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.73 ms    69.5 TFLOPS
+  flash attention 24 heads x 8672 tokens     12.43 ms    74.3 TFLOPS
+  conv3x3 1920x1088 128->128              8.44 ms    73.0 TFLOPS
+
+== run 6 ==
+  gemm  8672x 9216x 3072 qkv / ff-in           6.26 ms    78.5 TFLOPS
+  gemm  8672x27648x 3072 single-block in      19.00 ms    77.5 TFLOPS
+  gemm  8672x 3072x12288 single-block out      8.62 ms    76.0 TFLOPS
+  gemm   512x19456x 2560 text encoder mlp      0.69 ms    74.1 TFLOPS
+  flash attention 24 heads x 8672 tokens     12.39 ms    74.6 TFLOPS
+  conv3x3 1920x1088 128->128              8.35 ms    73.8 TFLOPS

@@ -1,0 +1,12 @@
+# Build output
+/target/
+
+# Test references and model files (large; recreate them with the scripts in tools/)
+/testdata/
+/models/
+*.safetensors
+
+# Editor and backup files
+*.bak*
+.vscode/
+.idea/
